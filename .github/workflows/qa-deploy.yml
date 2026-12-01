@@ -61,7 +61,7 @@ jobs:
           QAHUB_DEPLOY_TOKEN: ${{ secrets.QAHUB_DEPLOY_TOKEN }}
           BTS_DEPLOY_WEBHOOK: ${{ secrets.BTS_DEPLOY_WEBHOOK }}
         run: |
-          BODY=$(jq -cn --arg b "$BUILD" '{build:$b, services:["ARI"]}')
+          BODY=$(jq -cn --arg b "$BUILD" '{build:$b, services:["BRA"]}')
           # ponytail: 롤백(rollback · rollbackKeys)은 안 싣는다 — 되돌림 배포를 시연하게 되면 데모마켓 deploy/signal.ts 처럼 커밋 사이 이슈 키를 뽑는다
           if [ -n "$BTS_DEPLOY_WEBHOOK" ]; then curl --fail-with-body -sS -o /dev/null -X POST -H 'Content-Type: application/json' -d "$BODY" "$BTS_DEPLOY_WEBHOOK"; fi
-          if [ -n "$QAHUB_DEPLOY_TOKEN" ]; then curl --fail-with-body -sS -X POST -H "Authorization: Bearer $QAHUB_DEPLOY_TOKEN" -H 'Content-Type: application/json' -d "$BODY" "https://commander.maxihan.com/api/projects/16/deploys"; fi
+          if [ -n "$QAHUB_DEPLOY_TOKEN" ]; then curl --fail-with-body -sS -X POST -H "Authorization: Bearer $QAHUB_DEPLOY_TOKEN" -H 'Content-Type: application/json' -d "$BODY" "https://commander.maxihan.com/api/projects/19/deploys"; fi
